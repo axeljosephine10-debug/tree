@@ -81,7 +81,7 @@ addLayer("r", {
     baseResource: "score", // Name of resource prestige is based on
     baseAmount() {return player.m.points.add(1).log10()}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 0.5, // Prestige currency exponent
+    exponent: 40.10, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new ExpantaNum(1)
         mult = mult.mul(player.x.points.add(1))
@@ -150,7 +150,7 @@ addLayer("x", {
     baseResource: "rebirth", // Name of resource prestige is based on
     baseAmount() {return player.r.points}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 1, // Prestige currency exponent
+    exponent: 50.10, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new ExpantaNum(1)
         if (hasMilestone("xp", 1)) mult = mult.mul(getBuyableAmount("xp", 11))
@@ -228,7 +228,7 @@ addLayer("e", {
   baseResource: "score", // Name of resource prestige is based on
   baseAmount() { return player.m.points.add(1).log10() }, // Get the current amount of baseResource
   type: "static", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-  exponent: 3, // Prestige currency exponent
+  exponent: 0.01, // Prestige currency exponent
   base: 10000,
   gainMult() { // Calculate the multiplier for main currency from bonuses
     mult = new ExpantaNum(1)
@@ -281,7 +281,7 @@ addLayer("xp", {
     baseResource: "points", // Name of resource prestige is based on
     baseAmount() {return player.m.points.add(1).log10().add(1).log10()}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 2, // Prestige currency exponent
+    exponent: 50.30, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new ExpantaNum(1)
         mult = mult.mul(player.s.points.add(1))
@@ -423,7 +423,7 @@ addLayer("s", {
     baseResource: "exponents", // Name of resource prestige is based on
     baseAmount() {return player.e.points}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 1, // Prestige currency exponent
+    exponent: 60.10, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new ExpantaNum(1)
         if (hasUpgrade("s", 11)) mult = mult.mul(10)
